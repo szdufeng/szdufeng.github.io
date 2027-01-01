@@ -2,29 +2,83 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <title>LearnChinese</title>
+  <title>LearnChinese - TikTok Creator Desktop Tool</title>
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <style>
+    body{font-family:Arial,Helvetica,sans-serif;max-width:900px;margin:40px auto;padding:0 20px;line-height:1.6;color:#222}
+    h1,h2,h3{line-height:1.3}
+    code,pre{background:#f4f4f4;padding:2px 6px;border-radius:4px}
+    pre{padding:12px;overflow:auto}
+    .box{border:1px solid #ddd;border-radius:8px;padding:16px;margin:16px 0;background:#fafafa}
+    a{color:#0057b8}
+    table{border-collapse:collapse;width:100%}
+    th,td{border:1px solid #ddd;padding:8px;text-align:left;vertical-align:top}
+  </style>
 </head>
 <body>
   <h1>LearnChinese</h1>
-  <p>LearnChinese is a creator tool for daily Chinese-learning short videos.</p>
+  <p><strong>LearnChinese is a local desktop creator tool</strong> for preparing and managing daily Chinese-learning short videos on the user's own TikTok account.</p>
+  <p>This website is the official product information page for LearnChinese. The desktop application connects to TikTok through TikTok Login Kit and uses the Content Posting API only after the user explicitly confirms an upload or publish action.</p>
 
-  <h2>What it does</h2>
+  <div class="box">
+    <h2>Product type</h2>
+    <p>Desktop application with a local callback server. It is not a public web SaaS dashboard and does not automatically post content.</p>
+    <p><strong>Local OAuth callback:</strong><br>
+    <code>http://127.0.0.1:8765/api/tiktok/oauth/callback</code></p>
+  </div>
+
+  <h2>What the app does</h2>
   <ul>
-    <li>Connect your own TikTok account with TikTok Login Kit.</li>
-    <li>View your own basic profile and account statistics.</li>
-    <li>Review your own video list and metadata.</li>
-    <li>Select a video, review caption and privacy settings, and explicitly confirm upload or publish.</li>
+    <li>Connects the user's own TikTok account using Login Kit OAuth.</li>
+    <li>Displays the authorized account's basic profile and statistics.</li>
+    <li>Reads the user's own video list and metadata for content management.</li>
+    <li>Lets the user select a local video, review caption/privacy settings, and explicitly confirm upload to TikTok inbox/drafts or direct publish.</li>
   </ul>
 
-  <h2>How posting works</h2>
-  <p>LearnChinese never posts automatically. Users must select a video and explicitly confirm the upload or publish action. Uploaded drafts can be reviewed inside TikTok before final posting.</p>
+  <h2>Requested scopes and how they are used</h2>
+  <table>
+    <tr><th>Scope</th><th>Use</th></tr>
+    <tr><td>user.info.basic</td><td>Identify the authorized TikTok account and show name/avatar/open ID.</td></tr>
+    <tr><td>user.info.profile</td><td>Show basic profile information inside the desktop app.</td></tr>
+    <tr><td>user.info.stats</td><td>Show the user's own follower/following/like statistics.</td></tr>
+    <tr><td>video.list</td><td>Read the user's own video list and basic metadata.</td></tr>
+    <tr><td>video.manage</td><td>Manage metadata of videos owned by the user only after an explicit in-app action.</td></tr>
+    <tr><td>video.publish</td><td>Directly publish a user-selected video only after explicit confirmation.</td></tr>
+    <tr><td>video.upload</td><td>Upload a user-selected video to TikTok inbox/drafts for final review.</td></tr>
+  </table>
+
+  <h2>Desktop setup and callback port</h2>
+  <p>The desktop app starts a local HTTP server on port <code>8765</code> for OAuth callback handling:</p>
+  <pre>http://127.0.0.1:8765/api/tiktok/oauth/callback</pre>
+  <p>Before starting TikTok authorization, run the LearnChinese desktop application locally. After the user approves access in TikTok, TikTok redirects back to the local callback address above.</p>
+
+  <h2>Review / test steps</h2>
+  <ol>
+    <li>Start the LearnChinese desktop application locally. Confirm the local callback server is listening on port 8765.</li>
+    <li>In the app, choose <strong>Connect TikTok</strong>. The app opens TikTok Login Kit authorization.</li>
+    <li>Authorize the requested scopes with a test TikTok account.</li>
+    <li>TikTok redirects to <code>http://127.0.0.1:8765/api/tiktok/oauth/callback</code>.</li>
+    <li>After connection, verify that the app shows the authorized account profile/stats and the user's video list.</li>
+    <li>Select a test video, enter a caption, review privacy settings, and explicitly confirm <strong>Upload to inbox/draft</strong> or <strong>Direct publish</strong>.</li>
+  </ol>
+  <p>The app does not publish content automatically. Users can cancel before submission and can disconnect the TikTok account at any time.</p>
+
+  <div class="box">
+    <h2>Test package / launch information</h2>
+    <p>If a desktop test package is provided, download and launch it locally, then follow the steps above.</p>
+    <!-- 如果你已经上传 zip 到仓库 downloads/ 目录，再取消下一行注释并替换文件名；没有上传就不要放链接 -->
+    <!-- <p><a href="./downloads/LearnChinese-desktop.zip">Download LearnChinese desktop test package</a></p> -->
+    <p>If you are reviewing this submission and need the latest launch package or test account instructions, contact: <a href="mailto:szdufeng2019@gmail.com">szdufeng2019@gmail.com</a>.</p>
+  </div>
+
+  <h2>Data and user control</h2>
+  <p>LearnChinese does not sell TikTok user data, does not scrape TikTok, and does not publish content without explicit user confirmation. Access tokens are stored securely by the local desktop app and are not shared with third parties.</p>
 
   <p>
     <a href="./terms.html">Terms of Service</a> |
     <a href="./privacy.html">Privacy Policy</a>
   </p>
 
-  <p>Contact: szdufeng2019@gmail.com</p>
+  <p>Contact: <a href="mailto:szdufeng2019@gmail.com">szdufeng2019@gmail.com</a></p>
 </body>
 </html>
